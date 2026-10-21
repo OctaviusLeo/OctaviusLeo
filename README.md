@@ -14,21 +14,21 @@ Built with an AI coding agent under spec-driven development; every number below 
 |---|---|---|
 | [**Autonomy Test Harness**](https://github.com/OctaviusLeo/Autonomy-Test-Harness)<br>ROS 2 Jazzy, Nav2, Gazebo Harmonic, Docker, Jenkins | Scenario-based test system for Nav2 on TurtleBot 4: seeded scenario generator, lidar fault injector, ground-truth-only oracle | 210 headless runs (30 scenarios × 7 conditions): Nav2 passed 100% unfaulted, 80% under sector blackout, 0% under scan dropout or freeze |
 | [**Sensor Sim Sandbox**](https://github.com/OctaviusLeo/Sensor-Sim-Sandbox)<br>Unreal Engine 5.8 (C++), ROS 2 Jazzy, rosbridge, Python | Drivable UE 5.8 rover whose lidar, camera, IMU and GPS share a seeded noise/dropout/latency pipeline and stream to ROS 2 | Measured lidar std 0.0200 m vs 0.02 m configured; 33 Unreal automation tests |
-| [**Learned Opponents**](https://github.com/OctaviusLeo/Learned-Opponents)<br>PyTorch, MuJoCo Warp, rsl-rl PPO, ONNX, Unreal Engine 5.8 | PPO navigation policies trained in 4,096 GPU-parallel arenas, exported to ONNX and run as the opponent in a UE 5.8 game | At 4 steps of latency: 0.131 success (baseline) vs 0.896 (domain-randomized); +0.013 sim-to-sim gap |
+| [**Learned Opponents**](https://github.com/OctaviusLeo/Learned-Opponents)<br>PyTorch, MuJoCo Warp, rsl-rl PPO, ONNX, Unreal Engine 5.8 | PPO navigation policies trained in 4,096 GPU-parallel arenas, exported to ONNX and run as the opponent in a UE 5.8 game | With 4 control steps (200 ms) of latency on both action and observation: 0.131 success (baseline) vs 0.896 (domain-randomized) |
 
 ### AI / ML
 
 | Project | What it is | Headline result |
 |---|---|---|
-| [**Grounded QA Service**](https://github.com/OctaviusLeo/Grounded-QA-Service)<br>FastAPI, Granite on Ollama, cross-encoder reranking, Docker | RAG service that answers only from retrieved passages, validates every citation and refuses below a tuned confidence threshold | Recall@5 0.847 → 0.957 with hybrid retrieval + reranking (200 SQuAD v2 questions); citation precision 0.891 |
-| [**Fine-Tune and Serve**](https://github.com/OctaviusLeo/Finetune-And-Serve)<br>PyTorch, PEFT (LoRA), llama.cpp, Docker | LoRA fine-tune of Qwen2.5-1.5B-Instruct for intent-and-slot extraction, quantized to GGUF and served behind an OpenAI-compatible endpoint | Field-level F1 0.850 ± 0.002 (3 seeds) vs 0.358 few-shot base; Q4_K_M keeps F1 0.846 at 2.6 GB VRAM |
-| [**Agent Injection Bench**](https://github.com/OctaviusLeo/Agent-Injection-Bench)<br>AgentDojo, llama.cpp, OpenAI API, DeBERTa | Reproducible benchmark of how often tool-using LLM agents follow instructions planted in tool outputs, and what each defense costs | 7,200 cases: a DeBERTa injection filter cost 27 to 56 points of task success for at most a 2.3-point drop in attack success |
+| [**Grounded QA Service**](https://github.com/OctaviusLeo/Grounded-QA-Service)<br>FastAPI, Granite on Ollama, cross-encoder reranking, Docker | RAG service that answers only from retrieved passages, validates every citation and refuses below a tuned confidence threshold | Recall@5 0.847 → 0.957 with hybrid retrieval + reranking (150 answerable SQuAD v2 questions) |
+| [**Fine-Tune and Serve**](https://github.com/OctaviusLeo/Finetune-And-Serve)<br>PyTorch, PEFT (LoRA), llama.cpp, Docker | LoRA fine-tune of Qwen2.5-1.5B-Instruct for intent-and-slot extraction, quantized to GGUF and served behind an OpenAI-compatible endpoint | Field-level F1 0.850 ± 0.002 (3 seeds) vs 0.358 few-shot base; Q4_K_M keeps F1 0.846; peak whole-GPU memory 4859 → 2617 MiB |
+| [**Agent Injection Bench**](https://github.com/OctaviusLeo/Agent-Injection-Bench)<br>AgentDojo, llama.cpp, OpenAI API, DeBERTa | Reproducible benchmark of how often tool-using LLM agents follow instructions planted in tool outputs, and what each defense costs | 7,200 cases (hosted model: 2 of 5 styles): a DeBERTa injection filter cost 26.5 to 56.2 points of task success for at most a 2.3-point drop in attack success |
 
 ## Senior design: EMG arm-wrestling game system
 
 [**ECE-480-Team-12-TI-EMG-AWS**](https://github.com/OctaviusLeo/ECE-480-Team-12-TI-EMG-AWS) · C, TI Tiva C (TM4C123) · [demo video](https://youtu.be/2_F4ziM3Mrs)
 
-Sole software member of a four-person Texas Instruments-sponsored senior design team (Fall 2025): wrote C firmware turning filtered surface-EMG into real-time game input for four modes.
+Sole software member of a four-person Texas Instruments-sponsored senior design team (Fall 2025): wrote the TM4C123 C firmware: ADS131M02 SPI ADC driver, SSD1351 OLED graphics, menus and four game modes, and a baseline-corrected EMG measure.
 
 ## Earlier projects
 
