@@ -46,7 +46,7 @@ Sole software member of a four-person Texas Instruments-sponsored senior design 
 - **Robotics & simulation:** ROS 2 Jazzy, Nav2, Gazebo Harmonic, rosbridge, Unreal Engine 5.8, MuJoCo Warp, OpenCV
 - **ML & LLMs:** PyTorch, Hugging Face Transformers, PEFT/LoRA, llama.cpp, GGUF, Ollama, ONNX Runtime, PPO (rsl-rl, Stable-Baselines3), domain randomization
 - **Evaluation:** hybrid retrieval, cross-encoder reranking, Recall@K, nDCG, F1, bootstrap CIs, LLM-as-judge
-- **Embedded:** TI Tiva C (TM4C123), Code Composer Studio, real-time sEMG signal processing
+- **Embedded:** TI Tiva C (TM4C123), Code Composer Studio, sEMG acquisition and signal features
 - **Testing & CI/CD:** pytest, Hypothesis, Unreal Automation, JUnit 5, Cucumber, Jenkins, GitHub Actions, Docker
 - **Engineering:** FastAPI, Spring Boot, GraphQL, MongoDB, Kubernetes, AWS
 
