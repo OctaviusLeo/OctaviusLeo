@@ -4,7 +4,7 @@ Computer engineer (Michigan State, B.S. CompE, Dec 2025) building **robotics sim
 
 **Currently:** Associate (Java Full Stack Developer), Revature, Jun 2026–present
 
-**Links:** [Portfolio](https://symaedchitoctaviusleo.com) | [Resumes](https://symaedchitoctaviusleo.com/#resumes) | [LinkedIn](https://linkedin.com/in/symaedchit-octavius-leo) | [Email](mailto:symaedchitleo@gmail.com) | [Handshake](https://msu.joinhandshake.com/profiles/symaedchit-octavius-leo) | [LeetCode](https://leetcode.com/u/OctaviusLeo/)
+**Links:** [LinkedIn](https://linkedin.com/in/symaedchit-octavius-leo) | [Email](mailto:symaedchitleo@gmail.com) | [Handshake](https://msu.joinhandshake.com/profiles/symaedchit-octavius-leo) | [LeetCode](https://leetcode.com/u/OctaviusLeo/)
 
 ## Portfolio projects (2026)
 
