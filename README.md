@@ -1,56 +1,59 @@
 # Symaedchit Octavius Leo
 
-Computer engineer (Michigan State, B.S. CompE, Dec 2025) building **robotics simulation, test and autonomy software** and **evaluated ML systems**: LLM fine-tuning and serving, grounded RAG, agent prompt-injection benchmarks and GPU-parallel RL.
+**Software engineer who builds LLM applications and tests AI agents.** I measure whether they work, and I publish the numbers, including the bad ones.
 
-**Currently:** Associate (Java Full Stack Developer), Revature, Jun 2026–present
+Java full-stack developer at Revature (Jun 2026–present) · B.S. Computer Engineering, Michigan State (Dec 2025) · Virginia
 
-**Links:** [LinkedIn](https://linkedin.com/in/symaedchit-octavius-leo) | [Email](mailto:symaedchitleo@gmail.com) | [Handshake](https://msu.joinhandshake.com/profiles/symaedchit-octavius-leo) | [LeetCode](https://leetcode.com/u/OctaviusLeo/)
+[LinkedIn](https://linkedin.com/in/symaedchit-octavius-leo) · [symaedchitleo@gmail.com](mailto:symaedchitleo@gmail.com)
 
-## Portfolio projects (2026)
+## AI agents and LLM systems
 
-Built with an AI coding agent under spec-driven development; every number below comes from a seeded script in the repository.
+### [Agent Injection Bench](https://github.com/OctaviusLeo/Agent-Injection-Bench)
 
-### Robotics, simulation and test
+Tests whether AI agents obey instructions that an attacker hides in the emails and files they read, and what each defense costs.
 
-| Project | What it is | Headline result |
-|---|---|---|
-| [**Autonomy Test Harness**](https://github.com/OctaviusLeo/Autonomy-Test-Harness)<br>ROS 2 Jazzy, Nav2, Gazebo Harmonic, Docker, Jenkins | Scenario-based test system for Nav2 on TurtleBot 4: seeded scenario generator, lidar fault injector, ground-truth-only oracle | 210 headless runs (30 scenarios × 7 conditions): Nav2 passed 100% unfaulted, 80% under sector blackout, 0% under scan dropout or freeze |
-| [**Sensor Sim Sandbox**](https://github.com/OctaviusLeo/Sensor-Sim-Sandbox)<br>Unreal Engine 5.8 (C++), ROS 2 Jazzy, rosbridge, Python | Drivable UE 5.8 rover whose lidar, camera, IMU and GPS share a seeded noise/dropout/latency pipeline and stream to ROS 2 | Measured lidar std 0.0200 m vs 0.02 m configured; 33 Unreal automation tests |
-| [**Learned Opponents**](https://github.com/OctaviusLeo/Learned-Opponents)<br>PyTorch, MuJoCo Warp, rsl-rl PPO, ONNX, Unreal Engine 5.8 | PPO navigation policies trained in 4,096 GPU-parallel arenas, exported to ONNX and run as the opponent in a UE 5.8 game | With 4 control steps (200 ms) of latency on both action and observation: 0.131 success (baseline) vs 0.896 (domain-randomized) |
+- **Tested:** 4 models (Claude, GPT and two local Qwen models), 3 defenses against no defense, 8,640 scored cases.
+- **Found:** the injection filter cut successful attacks by at most 2.3 points, but it also cut normal task success by 26.5 to 56.2 points.
+- `Python` `AgentDojo` `Claude API` `OpenAI API` `llama.cpp`
 
-### AI / ML
+### [Grounded QA Service](https://github.com/OctaviusLeo/Grounded-QA-Service)
 
-| Project | What it is | Headline result |
-|---|---|---|
-| [**Grounded QA Service**](https://github.com/OctaviusLeo/Grounded-QA-Service)<br>FastAPI, Granite on Ollama, cross-encoder reranking, Docker | RAG service that answers only from retrieved passages, validates every citation and refuses below a tuned confidence threshold | Recall@5 0.847 → 0.957 with hybrid retrieval + reranking (150 answerable SQuAD v2 questions) |
-| [**Fine-Tune and Serve**](https://github.com/OctaviusLeo/Finetune-And-Serve)<br>PyTorch, PEFT (LoRA), llama.cpp, Docker | LoRA fine-tune of Qwen2.5-1.5B-Instruct for intent-and-slot extraction, quantized to GGUF and served behind an OpenAI-compatible endpoint | Field-level F1 0.850 ± 0.002 (3 seeds) vs 0.358 few-shot base; Q4_K_M keeps F1 0.846; peak whole-GPU memory 4859 → 2617 MiB |
-| [**Agent Injection Bench**](https://github.com/OctaviusLeo/Agent-Injection-Bench)<br>AgentDojo, llama.cpp, OpenAI API, DeBERTa | Reproducible benchmark of how often tool-using LLM agents follow instructions planted in tool outputs, and what each defense costs | 7,200 cases (hosted model: 2 of 5 styles): a DeBERTa injection filter cost 26.5 to 56.2 points of task success for at most a 2.3-point drop in attack success |
+Answers questions only from the documents it is given, cites a source for every sentence, and refuses when it is not sure.
 
-## Senior design: EMG arm-wrestling game system
+- **Result:** the right passage was in the top 5 for 95.7% of questions, up from 84.7% with keyword search (150 questions).
+- **Known gap:** it refused only 42% of the questions that the documents cannot answer.
+- `Python` `FastAPI` `RAG` `Ollama` `Docker`
 
-[**ECE-480-Team-12-TI-EMG-AWS**](https://github.com/OctaviusLeo/ECE-480-Team-12-TI-EMG-AWS) · C, TI Tiva C (TM4C123) · [demo video](https://youtu.be/2_F4ziM3Mrs)
+![Demo: the service streams an answer with citations, then refuses a question it cannot answer](https://raw.githubusercontent.com/OctaviusLeo/Grounded-QA-Service/main/docs/media/demo.gif)
 
-Sole software member of a four-person Texas Instruments-sponsored senior design team (Fall 2025): wrote the TM4C123 C firmware: ADS131M02 SPI ADC driver, SSD1351 OLED graphics, menus and four game modes, and a baseline-corrected EMG measure.
+### [Fine-Tune and Serve](https://github.com/OctaviusLeo/Finetune-And-Serve)
 
-## Earlier projects
+Fine-tunes a small open model to turn a spoken-style request into JSON, then shrinks it and serves it from one consumer GPU.
 
-- [rag-lite-tfidf-eval](https://github.com/OctaviusLeo/rag-lite-tfidf-eval): retrieval library (TF-IDF/BM25/embeddings, optional reranking) with IR metrics; Grounded QA Service builds on it
-- [robotics-2d-perception-control](https://github.com/OctaviusLeo/robotics-2d-perception-control): 2D differential-drive sim with an OpenCV perception pipeline, closed-loop controller and state machine
-- [ai-sim-rl-cartpole](https://github.com/OctaviusLeo/ai-sim-rl-cartpole): PPO on CartPole with multi-seed evaluation and CI
-- [cse482-reddit-events](https://github.com/OctaviusLeo/cse482-reddit-events): Reddit event detection and extractive summarization with ROUGE evaluation
-- [roblox-ai-game-repo](https://github.com/OctaviusLeo/roblox-ai-game-repo): Lua NPC chat backed by an external LLM, with text filtering and rate limiting
+- **Result:** F1 score 0.85, against 0.36 for prompting the same model. It keeps 0.846 after 4-bit compression.
+- **Load test:** 16 clients at once, with 95% of requests answered within 1.35 seconds.
+- `Python` `PyTorch` `LoRA` `llama.cpp` `Docker`
+
+## Robotics and simulation
+
+- [**Autonomy Test Harness**](https://github.com/OctaviusLeo/Autonomy-Test-Harness): breaks a robot's laser sensor on purpose and checks if it still navigates. Over 210 simulated runs it passed 100% with no fault, 80% with part of the view blocked and 0% when the scan froze. `ROS 2` `Gazebo` `Jenkins`
+- [**Learned Opponents**](https://github.com/OctaviusLeo/Learned-Opponents): a driving policy trained in 4,096 parallel simulations and used as the opponent in an Unreal Engine game. With 200 ms of delay, training on varied conditions raised success from 13% to 90%. `PyTorch` `MuJoCo Warp`
+- [**Sensor Sim Sandbox**](https://github.com/OctaviusLeo/Sensor-Sim-Sandbox): an Unreal Engine rover whose simulated sensors are checked against their settings, with 33 automated tests. `C++` `ROS 2`
+
+## How these were built
+
+I built the six projects above in 2026 with an AI coding agent, working from written specs with pass/fail checks. Every number comes from a script in the project's repository.
+
+## Earlier work
+
+- [**EMG arm-wrestling game**](https://github.com/OctaviusLeo/ECE-480-Team-12-TI-EMG-AWS) ([video](https://youtu.be/2_F4ziM3Mrs)): senior design project sponsored by Texas Instruments. I was the only software member of a team of four and wrote the C firmware.
+- [rag-lite-tfidf-eval](https://github.com/OctaviusLeo/rag-lite-tfidf-eval): the search library that Grounded QA Service builds on.
+- [cse482-reddit-events](https://github.com/OctaviusLeo/cse482-reddit-events), [robotics-2d-perception-control](https://github.com/OctaviusLeo/robotics-2d-perception-control), [ai-sim-rl-cartpole](https://github.com/OctaviusLeo/ai-sim-rl-cartpole): smaller projects in language processing, robot control and reinforcement learning.
 
 ## Skills
 
-- **Languages:** Python, C++, C, Java, SQL, TypeScript, MATLAB, Lua
-- **Robotics & simulation:** ROS 2 Jazzy, Nav2, Gazebo Harmonic, rosbridge, Unreal Engine 5.8, MuJoCo Warp, OpenCV
-- **ML & LLMs:** PyTorch, Hugging Face Transformers, PEFT/LoRA, llama.cpp, GGUF, Ollama, ONNX Runtime, PPO (rsl-rl, Stable-Baselines3), domain randomization
-- **Evaluation:** hybrid retrieval, cross-encoder reranking, Recall@K, nDCG, F1, bootstrap CIs, LLM-as-judge
-- **Embedded:** TI Tiva C (TM4C123), Code Composer Studio, sEMG acquisition and signal features
-- **Testing & CI/CD:** pytest, Hypothesis, Unreal Automation, JUnit 5, Cucumber, Jenkins, GitHub Actions, Docker
-- **Engineering:** FastAPI, Spring Boot, GraphQL, MongoDB, Kubernetes, AWS
-
-## Education
-
-- **Michigan State University**: B.S. Computer Engineering, Dec 2025 (GPA 3.31/4.0)
-- **Kalamazoo Valley Community College**: A.S. Chemical Physics, Apr 2023 (GPA 3.94/4.0)
+- **Languages:** Python, Java, C++, C, TypeScript, SQL
+- **AI:** agent and LLM evaluation, RAG, prompt-injection testing, LoRA fine-tuning, PyTorch, llama.cpp, Ollama
+- **Backend and delivery:** Spring Boot, REST, GraphQL, FastAPI, MongoDB, AWS, Docker, Kubernetes, Jenkins, GitHub Actions
+- **Testing:** pytest, Hypothesis, JUnit 5, Cucumber
+- **Robotics:** ROS 2, Gazebo, Unreal Engine 5, MuJoCo
